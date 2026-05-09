@@ -1,10 +1,10 @@
 # VaultFX Treasury Engine
 
-Runnable stage-1 scaffold for a treasury workstation.
+Stage-1 scaffold for an on-prem treasury workstation.
 
-## Local run
+## Run locally
 
-Backend:
+Backend API:
 
 ```bash
 cd repo/backend
@@ -35,5 +35,4 @@ docker build -t vaultfx .
 docker run --rm -p 8080:8080 vaultfx
 ```
 
-Open `http://localhost:8080/`.
-
+Open `http://localhost:8080/` after the container starts.

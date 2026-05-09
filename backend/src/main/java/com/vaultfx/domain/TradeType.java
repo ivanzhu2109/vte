@@ -5,4 +5,3 @@ public enum TradeType {
   FORWARD,
   SWAP
 }
-

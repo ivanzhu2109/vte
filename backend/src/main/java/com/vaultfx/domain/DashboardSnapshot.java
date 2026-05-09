@@ -6,9 +6,7 @@ import java.util.List;
 public record DashboardSnapshot(
     BigDecimal totalUsdPosition,
     BigDecimal totalExposureUsd,
-    long unreadNotifications,
-    List<CashPosition> positions,
-    List<Trade> trades,
-    List<NotificationItem> notifications) {
-}
-
+    int unreadNotifications,
+    List<PositionRecord> positions,
+    List<TradeRecord> trades,
+    List<NotificationItem> notifications) {}

@@ -4,11 +4,9 @@ import java.time.Instant;
 
 public record AuditEvent(
     String id,
-    String actor,
     String action,
+    String actor,
     String subject,
+    Instant occurredAt,
     String previousValue,
-    String newValue,
-    Instant occurredAt) {
-}
-
+    String newValue) {}

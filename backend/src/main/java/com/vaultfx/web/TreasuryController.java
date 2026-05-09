@@ -1,13 +1,13 @@
 package com.vaultfx.web;
 
 import com.vaultfx.domain.AuditEvent;
-import com.vaultfx.domain.CashPosition;
-import com.vaultfx.domain.Counterparty;
+import com.vaultfx.domain.CounterpartyRecord;
 import com.vaultfx.domain.DashboardSnapshot;
+import com.vaultfx.domain.ImportSummary;
 import com.vaultfx.domain.NotificationItem;
 import com.vaultfx.domain.RateImportRequest;
 import com.vaultfx.domain.RateQuote;
-import com.vaultfx.domain.Trade;
+import com.vaultfx.domain.TradeRecord;
 import com.vaultfx.domain.TradeRequest;
 import com.vaultfx.service.TreasuryService;
 import jakarta.validation.Valid;
@@ -35,23 +35,23 @@ public class TreasuryController {
   }
 
   @GetMapping("/positions")
-  public List<CashPosition> positions() {
+  public List<com.vaultfx.domain.PositionRecord> positions() {
     return treasuryService.positions();
   }
 
-  @GetMapping("/counterparties")
-  public List<Counterparty> counterparties() {
-    return treasuryService.counterparties();
-  }
-
   @GetMapping("/trades")
-  public List<Trade> trades() {
+  public List<TradeRecord> trades() {
     return treasuryService.trades();
   }
 
   @PostMapping("/trades")
-  public Trade bookTrade(@Valid @RequestBody TradeRequest request) {
+  public TradeRecord bookTrade(@Valid @RequestBody TradeRequest request) {
     return treasuryService.bookTrade(request);
+  }
+
+  @GetMapping("/counterparties")
+  public List<CounterpartyRecord> counterparties() {
+    return treasuryService.counterparties();
   }
 
   @GetMapping("/notifications")
@@ -70,13 +70,12 @@ public class TreasuryController {
   }
 
   @PostMapping("/rates/import")
-  public List<RateQuote> importRates(@Valid @RequestBody RateImportRequest request) {
+  public ImportSummary importRates(@Valid @RequestBody RateImportRequest request) {
     return treasuryService.importRates(request);
   }
 
   @GetMapping("/audit")
-  public List<AuditEvent> auditEvents() {
-    return treasuryService.auditEvents();
+  public List<AuditEvent> audit() {
+    return treasuryService.audit();
   }
 }
-
